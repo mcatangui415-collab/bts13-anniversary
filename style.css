@@ -1,0 +1,325 @@
+/* === CUTE, SOFT, 100% PURPLE THEME + POP UP === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Comic Sans MS', 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f8f0ff;
+    background-image: 
+        radial-gradient(#e8d4ff 2px, transparent 2px),
+        radial-gradient(#f0e6ff 2px, transparent 2px);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+    color: #5a3e85;
+    line-height: 1.6;
+}
+
+/* --- 🎮 MOVING CHIBI HEADS (TAAS AT BABA) --- */
+.chibi-move {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 0;
+    background-color: #f0e6ff90;
+    border-bottom: 2px dashed #d4b3ff;
+}
+.chibi-move.bottom {
+    border-top: 2px dashed #d4b3ff;
+    border-bottom: none;
+}
+.chibi-move img {
+    width: 45px;
+    height: auto;
+    transition: transform 0.2s ease;
+    animation: bounce 1.3s infinite alternate ease-in-out;
+}
+.chibi-move img:nth-child(1) {animation-delay: 0s;}
+.chibi-move img:nth-child(2) {animation-delay: 0.15s;}
+.chibi-move img:nth-child(3) {animation-delay: 0.3s;}
+.chibi-move img:nth-child(4) {animation-delay: 0.45s;}
+.chibi-move img:nth-child(5) {animation-delay: 0.6s;}
+.chibi-move img:nth-child(6) {animation-delay: 0.75s;}
+.chibi-move img:nth-child(7) {animation-delay: 0.9s;}
+
+@keyframes bounce {
+    0% { transform: translateY(0px) scale(1); }
+    100% { transform: translateY(-8px) scale(1.08); }
+}
+
+/* --- 🎀 HEADER --- */
+.cute-header {
+    background: linear-gradient(135deg, #d4b3ff 0%, #a879ff 100%);
+    border-radius: 0 0 30px 30px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(90, 62, 133, 0.15);
+}
+
+.logo-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.main-logo {
+    width: 90px;
+    height: auto;
+}
+
+.lightstick {
+    width: 40px;
+    height: auto;
+    animation: blink 1.5s infinite alternate;
+}
+
+@keyframes blink {
+    0% { transform: scale(1); filter: brightness(1); }
+    100% { transform: scale(1.1); filter: brightness(1.3); }
+}
+
+.cute-header h1 {
+    font-size: 1.8rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(90, 62, 133, 0.2);
+    margin-bottom: 5px;
+}
+
+.date {
+    font-size: 1.1rem;
+    color: #6a4c93;
+    font-weight: bold;
+}
+
+.creator-box {
+    background: white;
+    display: inline-block;
+    padding: 6px 15px;
+    border-radius: 20px;
+    margin: 10px 0;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(90, 62, 133, 0.15);
+}
+
+.my-name {
+    color: #9966ff;
+}
+
+.decor {
+    font-size: 1.3rem;
+    letter-spacing: 8px;
+}
+
+/* --- 🎨 SECTIONS --- */
+.section-box {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: 0 5px 15px rgba(90, 62, 133, 0.1);
+    text-align: center;
+}
+
+.light-purple {
+    background-color: #f3e6ff;
+    border: 3px solid #d9b3ff;
+}
+
+.soft-purple {
+    background-color: #ede0ff;
+    border: 3px solid #cc99ff;
+}
+
+.pale-purple {
+    background-color: #f7efff;
+    border: 3px solid #e0ccff;
+}
+
+.deep-purple {
+    background-color: #e6d4ff;
+    border: 3px solid #b380ff;
+    color: #4b2e7a;
+}
+
+.section-box h2 {
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+    color: #6a3fb8;
+}
+
+/* --- 🎉 BANNER --- */
+.banner {
+    max-width: 900px;
+    margin: 25px auto;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(90, 62, 133, 0.1);
+    background: white;
+}
+
+.banner-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.banner-text {
+    padding: 20px;
+    background: linear-gradient(135deg, #f0e6ff 0%, #d9b3ff 100%);
+}
+.banner-text h2 {
+    color: #6a3fb8;
+}
+
+/* --- 🐰 BT21 GRID --- */
+.bt21-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 18px;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.bt21-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+.bt21-item:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+
+.bt21-item img {
+    width: 65px;
+    height: auto;
+}
+
+.bt21-item span {
+    font-weight: bold;
+    background: white;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    box-shadow: 0 2px 4px rgba(90, 62, 133, 0.15);
+    color: #7a4fbf;
+}
+
+/* --- ✨ POP UP MODAL DESIGN --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(90, 62, 133, 0.4);
+    padding-top: 50px;
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: auto;
+    padding: 20px;
+    border: 4px solid #b380ff;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 350px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.7); }
+    100% { transform: scale(1); }
+}
+
+.modal-img {
+    width: 80px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.modal-content h3 {
+    color: #7a4fbf;
+    margin-bottom: 8px;
+}
+
+.modal-content p {
+    color: #5a3e85;
+    font-size: 1rem;
+}
+
+.close {
+    color: #b380ff;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover, .close:focus {
+    color: #7a4fbf;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* --- 🌟 MEMBER BUTTONS --- */
+.member-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.mem-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 3px 6px rgba(90, 62, 133, 0.2);
+}
+
+.dark-purple { background-color: #7a4fbf; }
+.medium-purple { background-color: #a070e0; }
+
+/* --- 💌 MESSAGE --- */
+.message-text {
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
+.hearts {
+    font-size: 1.5rem;
+    text-align: center;
+    margin-top: 8px;
+}
+
+/* --- 🦋 FOOTER --- */
+.cute-footer {
+    background: linear-gradient(135deg, #b380ff 0%, #d4b3ff 100%);
+    text-align: center;
+    padding: 15px;
+    border-radius: 30px 30px 0 0;
+    color: white;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* --- 📱 RESPONSIVE --- */
+@media (max-width: 768px) {
+    .cute-header h1 { font-size: 1.4rem; }
+    .bt21-grid { grid-template-columns: repeat(4, 1fr); }
+    .chibi-move img { width: 35px; }
+}

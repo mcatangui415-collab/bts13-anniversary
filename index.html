@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>130613 | BTS 13th Anniversary 💜</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ✅ ENVELOPE & MESSAGE BOX STYLE */
+        .envelope-section {
+            text-align: center;
+            padding: 40px 20px;
+            background: #f3e5ff;
+        }
+        .envelope {
+            font-size: 80px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin: 20px 0;
+        }
+        .envelope:hover {
+            transform: scale(1.1);
+        }
+        .message-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+        }
+        .message-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 0 20px #ba68c8;
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .close-msg {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 22px;
+            cursor: pointer;
+            color: #888;
+        }
+        .message-text-inside {
+            font-size: 17px;
+            line-height: 1.6;
+            color: #7b1fa2;
+            margin-top: 20px;
+            font-style: italic;
+        }
+        .write-box {
+            margin: 30px auto;
+            padding: 20px;
+            background: #ede7f6;
+            border-radius: 12px;
+            max-width: 500px;
+        }
+        #userMessage {
+            width: 100%;
+            height: 80px;
+            border: 1px solid #ce93d8;
+            border-radius: 8px;
+            padding: 10px;
+            resize: none;
+            font-size: 15px;
+            color: #4a148c;
+            box-sizing: border-box;
+        }
+        .cute-btn {
+            margin-top: 10px;
+            background: #ba68c8;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .cute-btn:hover {
+            background: #9c27b0;
+        }
+        #allMessages {
+            margin-top: 15px;
+            text-align: left;
+        }
+        .msg-item {
+            background: #f3e5ff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin: 6px 0;
+            color: #4a148c;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🎮 MOVING CHIBI HEADS - TOP -->
+    <div class="chibi-move top">
+        <img src="chibi-rm.png" alt="RM">
+        <img src="chibi-jin.png" alt="Jin">
+        <img src="chibi-suga.png" alt="Suga">
+        <img src="chibi-jhope.png" alt="J-Hope">
+        <img src="chibi-jimin.png" alt="Jimin">
+        <img src="chibi-v.png" alt="V">
+        <img src="chibi-jk.png" alt="Jungkook">
+    </div>
+
+    <!-- 🎀 HEADER -->
+    <header class="cute-header">
+        <div class="logo-area">
+            <img src="btslogo.png" alt="BTS Logo" class="main-logo">
+            <img src="armybomb.png" alt="Army Bomb" class="lightstick">
+        </div>
+
+        <h1>💜 13 YEARS OF BTS & ARMY 💜</h1>
+        <p class="date">13th Anniversary • 2013.06.13 – 2026.06.13</p>
+
+        <!-- ✅ YOUR NAME REMAINS HERE AT THE TOP -->
+        <div class="creator-box">
+            <span>✨ MADE BY: </span>
+            <span class="my-name">thercde 💜</span>
+        </div>
+
+        <div class="decor">💜 ✨ 💜</div>
+    </header>
+
+    <!-- 🎉 BANNER - VIDEO WITH SOUND & CONTROLS -->
+    <section class="banner">
+        <!-- 📽️ VIDEO - SOUND ENABLED + CONTROLS -->
+        <video class="banner-img" autoplay loop controls playsinline>
+            <source src="video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <div class="banner-text">
+            <h2>🎉 130613 • HAPPY ANNIVERSARY 🎉</h2>
+            <p>From our first step to forever — thank you for growing with us, for every memory, every song, and every moment. We purple you always 💜</p>
+        </div>
+    </section>
+
+    <!-- 📜 OUR JOURNEY -->
+    <section class="section-box light-purple">
+        <h2>📜 OUR JOURNEY ✨</h2>
+        <p>From small dreams to a garden full of love — you turned every challenge into magic. Your music became our comfort, your words became our strength, and your existence became our home. 13 years of warmth, growth, and endless happiness.</p>
+    </section>
+
+    <!-- 🐰 BT21 SECTION -->
+    <section class="section-box soft-purple">
+        <h2>🌟 OUR LOVELY BT21 FRIENDS 🌟</h2>
+        <div class="bt21-grid">
+            <div class="bt21-item" onclick="openModal('modalRJ')">
+                <img src="rj.png" alt="RJ">
+                <span>RJ</span>
+            </div>
+            <div class="bt21-item" onclick="openModal('modalKOYA')">
+                <img src="koya.png" alt="Koya">
+                <span>KOYA</span>
+            </div>
+            <div class="bt21-item" onclick="openModal('modalMANG')">
+                <img src="mang.png" alt="Mang">
+                <span>MANG</span>
+            </div>
+            <div class="bt21-item" onclick="openModal('modalSHOOKY')">
+                <img src="shooky.png" alt="Shooky">
+                <span>SHOOKY</span>
+            </div>
+            <div class="bt21-item" onclick="openModal('modalCHIMMY')">
+                <img src="chimmy.png" alt="Chimmy">
+                <span>CHIMMY</span>
+            </div>
+            <div class="bt21-item" onclick="openModal('modalTATA')">
+                <img src="tata.png" alt="Tata">
+                <span>TATA</span>
+            </div>
+            <div class="bt21-item" onclick="openModal('modalCOOKY')">
+                <img src="cooky.png" alt="Cooky">
+                <span>COOKY</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✨ POP UP MODALS -->
+    <div id="modalRJ" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modalRJ')">&times;</span>
+            <img src="rj.png" alt="RJ" class="modal-img">
+            <h3>🦙 RJ</h3>
+            <p><b>Created by Jin</b><br>
+            Gentle, fluffy, and loves eating! Always warm and kind-hearted, RJ brings comfort to everyone. 🥣</p>
+        </div>
+    </div>
+    <div id="modalKOYA" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modalKOYA')">&times;</span>
+            <img src="koya.png" alt="Koya" class="modal-img">
+            <h3>🐨 KOYA</h3>
+            <p><b>Created by RM</b><br>
+            Smart, calm, and loves sleeping! But very deep thoughts and super cute when waking up. 💤</p>
+        </div>
+    </div>
+    <div id="modalMANG" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modalMANG')">&times;</span>
+            <img src="mang.png" alt="Mang" class="modal-img">
+            <h3>🐴 MANG</h3>
+            <p><b>Created by J-Hope</b><br>
+            Dances beautifully, wears a cute mask, full of joy and energy! The best dancer in the universe. 💃</p>
+        </div>
+    </div>
+    <div id="modalSHOOKY" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modalSHOOKY')">&times;</span>
+            <img src="shooky.png" alt="Shooky" class="modal-img">
+            <h3>🍪 SHOOKY</h3>
+            <p><b>Created by Suga</b><br>
+            Small but full of sass! Loves jokes and being mischievous, but soft inside. Sweet like cookie. 😂</p>
+        </div>
+    </div>
+    <div id="modalCHIMMY" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modalCHIMMY')">&times;</span>
+            <img src="chimmy.png" alt="Chimmy" class="modal-img">
+            <h3>🐶 CHIMMY</h3>
+            <p><b>Created by Jimin</b><br>
+            Works hard, always tries best! Super cute yellow puppy with pure heart and endless effort. 🐶</p>
+        </div>
+    </div>
+    <div id="modalTATA" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modalTATA')">&times;</span>
+            <img src="tata.png" alt="Tata" class="modal-img">
+            <h3>👽 TATA</h3>
+            <p><b>Created by V</b><br>
+            From outer space! Super unique, funny, and full of love. Heart-shaped head and big heart! ✨</p>
+        </div>
+    </div>
+    <div id="modalCOOKY" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modalCOOKY')">&times;</span>
+            <img src="cooky.png" alt="Cooky" class="modal-img">
+            <h3>🐰 COOKY</h3>
+            <p><b>Created by Jungkook</b><br>
+            Tough, strong, but cute bunny! Wants to be powerful, always loyal and adorable. 🐰</p>
+        </div>
+    </div>
+
+    <!-- 🌟 MEMBERS -->
+    <section class="section-box pale-purple">
+        <h2>🌟 THE 7 MEMBERS 🌟</h2>
+        <div class="member-buttons">
+            <span class="mem-btn dark-purple">RM</span>
+            <span class="mem-btn medium-purple">Jin</span>
+            <span class="mem-btn dark-purple">Suga</span>
+            <span class="mem-btn medium-purple">J-Hope</span>
+            <span class="mem-btn dark-purple">Jimin</span>
+            <span class="mem-btn medium-purple">V</span>
+            <span class="mem-btn dark-purple">Jungkook</span>
+        </div>
+    </section>
+
+    <!-- 💌 MESSAGE FROM ARMY -->
+    <section class="section-box deep-purple">
+        <h2>💌 MESSAGE FROM ARMY 💌</h2>
+        <p class="message-text">“Like trees that grow strong and beautiful, you have rooted yourselves in our hearts. Happy 13th anniversary! We will walk with you, stand with you, and love you until the end.”</p>
+        <div class="hearts">💜</div>
+    </section>
+
+    <!-- ✨ WRITE & OPEN MESSAGES FOR BTS ✨ -->
+    <section class="envelope-section">
+        <h2>💌 LEAVE YOUR MESSAGE FOR BTS 💌</h2>
+
+        <!-- ✏️ WRITE MESSAGE BOX -->
+        <div class="write-box">
+            <textarea id="userMessage" placeholder="Type your sweet message for BTS here... 💜"></textarea>
+            <br>
+            <button class="cute-btn" onclick="sendMessage()">SEND MESSAGE</button>
+        </div>
+
+        <!-- ✉️ ENVELOPE TO VIEW ALL MESSAGES -->
+        <p>Tap the envelope to read all messages from ARMY 💜</p>
+        <div class="envelope" onclick="openMessageModal()">✉️</div>
+
+        <!-- 💌 MESSAGE MODAL -->
+        <div id="msgModal" class="message-modal">
+            <div class="message-content">
+                <span class="close-msg" onclick="closeMessageModal()">&times;</span>
+                <h3>💌 MESSAGES FROM ARMY TO BTS 💜</h3>
+                <div id="allMessages">
+                    <p class="message-text-inside">"To our seven stars — thank you for shining bright and making our lives full of happiness. We purple you forever! — ARMY"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🎮 MOVING CHIBI HEADS - BOTTOM -->
+    <div class="chibi-move bottom">
+        <img src="chibi-rm.png" alt="RM">
+        <img src="chibi-jin.png" alt="Jin">
+        <img src="chibi-suga.png" alt="Suga">
+        <img src="chibi-jhope.png" alt="J-Hope">
+        <img src="chibi-jimin.png" alt="Jimin">
+        <img src="chibi-v.png" alt="V">
+        <img src="chibi-jk.png" alt="Jungkook">
+    </div>
+
+    <!-- 🦋 FOOTER (CLEAN, NO EXTRA TEXT) -->
+    <footer class="cute-footer">
+    </footer>
+
+    <!-- ⚡ SCRIPTS -->
+    <script>
+    // === BT21 POP UP ===
+    function openModal(modalId) { 
+        document.getElementById(modalId).style.display = "block"; 
+    }
+    function closeModal(modalId) { 
+        document.getElementById(modalId).style.display = "none"; 
+    }
+    window.onclick = function(e) { 
+        let mods = document.getElementsByClassName('modal'); 
+        for(let m of mods) {
+            if(e.target == m) m.style.display = 'none'; 
+        }
+    }
+
+    // === MESSAGE SYSTEM ===
+    function sendMessage() {
+        const msgBox = document.getElementById("userMessage");
+        const msgText = msgBox.value.trim();
+        if(msgText === "") return;
+
+        const allMessages = document.getElementById("allMessages");
+        const newMsg = document.createElement("div");
+        newMsg.className = "msg-item";
+        newMsg.textContent = `"${msgText}" — ARMY`;
+        allMessages.appendChild(newMsg);
+
+        msgBox.value = ""; // clear box after send
+    }
+
+    function openMessageModal() {
+        document.getElementById("msgModal").style.display = "flex";
+    }
+    function closeMessageModal() {
+        document.getElementById("msgModal").style.display = "none";
+    }
+    </script>
+
+</body>
+</html>
